@@ -2,6 +2,7 @@ import { useState } from "react";
 
 export default function GeolocationCard() {
     const [loading, setLoading] = useState(false)
+    const [position, setPosition] = useState({})
 
     const styles = {
         container: {
@@ -84,7 +85,15 @@ export default function GeolocationCard() {
             <div>label</div>
             <div>value</div>
         </div>
-    );    
+    );   
+    
+    const getLocation = (e) => {
+        navigator.geolocation.getCurrentPosition( (pos, err)=>{
+            if (pos) {
+                setPosition(pos)
+            }
+        } )
+    }
 
     return (
         <div style={styles.container}>
@@ -93,7 +102,7 @@ export default function GeolocationCard() {
 
             <button
                 style={styles.button}
-
+                onClick={getLocation}
             >
                 {false ? "Getting location..." : "Get my location"}
             </button>
@@ -103,6 +112,9 @@ export default function GeolocationCard() {
             {true && (
                 <>
                     <div>
+                        <p>
+                            {JSON.stringify(position)}
+                        </p>
                         <DataItem
                             label="LATITUDE"
                            
